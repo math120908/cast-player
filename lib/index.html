@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cast-player</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/asciinema-player@3/dist/bundle/asciinema-player.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1a1b26; color: #c0caf5; font-family: system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 1rem; }
+    header { width: 100%; max-width: 960px; margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+    header h1 { font-size: 1.2rem; font-weight: 600; white-space: nowrap; }
+    select { background: #24283b; color: #c0caf5; border: 1px solid #414868; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.9rem; cursor: pointer; min-width: 200px; }
+    select:focus { outline: none; border-color: #7aa2f7; }
+    #player { width: 100%; max-width: 960px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>cast-player</h1>
+    <select id="picker"></select>
+  </header>
+  <div id="player"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/asciinema-player@3/dist/bundle/asciinema-player.min.js"></script>
+  <script>
+    const picker = document.getElementById('picker');
+    const container = document.getElementById('player');
+    let currentPlayer = null;
+
+    function loadPlayer(filename) {
+      if (currentPlayer) {
+        currentPlayer.dispose();
+        currentPlayer = null;
+      }
+      currentPlayer = AsciinemaPlayer.create(
+        '/casts/' + filename,
+        container,
+        { autoPlay: false, fit: 'width' }
+      );
+    }
+
+    fetch('/api/files')
+      .then(r => r.json())
+      .then(data => {
+        data.files.forEach(f => {
+          const opt = document.createElement('option');
+          opt.value = f;
+          opt.textContent = f;
+          if (f === data.default) opt.selected = true;
+          picker.appendChild(opt);
+        });
+        loadPlayer(data.default);
+      });
+
+    picker.addEventListener('change', () => loadPlayer(picker.value));
+  </script>
+</body>
+</html>

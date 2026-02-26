@@ -1,0 +1,24 @@
+{
+  "name": "cast-player",
+  "version": "1.0.0",
+  "description": "Play .cast (asciinema) recordings in a browser",
+  "type": "module",
+  "bin": "./bin/cast-player.js",
+  "author": "math120908",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/math120908/cast-player.git"
+  },
+  "homepage": "https://github.com/math120908/cast-player#readme",
+  "bugs": {
+    "url": "https://github.com/math120908/cast-player/issues"
+  },
+  "keywords": ["asciinema", "cast", "player", "terminal", "recording"],
+  "files": ["bin/", "lib/"],
+  "dependencies": {
+    "commander": "^12.0.0",
+    "express": "^4.21.0",
+    "open": "^10.1.0"
+  }
+}
